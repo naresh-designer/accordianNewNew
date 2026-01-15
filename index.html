@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .accordian_title{
+            cursor: pointer;
+        }
+        .accordian_content{
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: all .3s ease-in-out;
+            > div{
+                overflow: hidden;
+            }
+        }
+        .accordian_items.active .accordian_content{
+            grid-template-rows: 1fr;
+        }
+    </style>
+</head>
+<body>
+    <div class="accordian" >
+        <div class="accordian_items">
+                    <div class="accordian_title">Test One</div>
+                    <div class="accordian_content">
+                        
+                    <div>Lorem ipsum dolor sit amet <br>
+                        consectetur adipisicing elit. <br>
+                        Commodi omnis quasi ducimus accusamus  <br>
+                        nisi fugiat, veritatis nostrum atque, a <br>
+                        excepturi maxime odio accusantium aliquid <br>
+                            sed assumenda. Porro dignissimos ut incidunt?</div>
+            </div>
+        </div>
+        <div class="accordian_items">
+                    <div class="accordian_title">Test Two</div>
+                    <div class="accordian_content">
+                        <div>Lorem ipsum dolor sit amet <br>
+                        consectetur adipisicing elit. <br>
+                        Commodi omnis quasi ducimus accusamus  <br>
+                        nisi fugiat, veritatis nostrum atque, a <br>
+                        excepturi maxime odio accusantium aliquid <br>
+                            sed assumenda. Porro dignissimos ut incidunt?</div>
+            </div>
+        </div>
+        <div class="accordian_items">
+                    <div class="accordian_title">Test THree</div>
+                    <div class="accordian_content">
+                        <div>Lorem ipsum dolor sit amet <br>
+                        consectetur adipisicing elit. <br>
+                        Commodi omnis quasi ducimus accusamus  <br>
+                        nisi fugiat, veritatis nostrum atque, a <br>
+                        excepturi maxime odio accusantium aliquid <br>
+                            sed assumenda. Porro dignissimos ut incidunt?</div>
+            </div>
+        </div>
+
+    </div>
+    <script>
+        const accordianItems = document.querySelectorAll('.accordian_items')
+
+        
+        
+        accordianItems.forEach((items) => {
+            const title = items.querySelector('.accordian_title') 
+
+            title.addEventListener('click', () => {
+               for(var i = 0; i < accordianItems.length ; i++){
+                if(accordianItems[i] != items){
+                    accordianItems[i].classList.remove('active')
+                }else{
+                    items.classList.toggle('active')
+                }
+               }
+                
+                
+            } )
+        } )
+    </script>
+</body>
+</html>
